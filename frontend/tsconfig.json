@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/customer"
+    },
+    {
+      "path": "./apps/cashier"
+    },
+    {
+      "path": "./apps/admin"
+    },
+    {
+      "path": "./libs/shared-types"
+    },
+    {
+      "path": "./libs/api-client"
+    },
+    {
+      "path": "./libs/shared-ui"
+    },
+    {
+      "path": "./libs/shared-utils"
+    }
+  ]
+}
