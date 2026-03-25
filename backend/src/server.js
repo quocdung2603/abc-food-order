@@ -10,6 +10,7 @@ import authRoute from "./routes/authRoute.js";
 import foodTypeRoute from "./routes/foodTypeRoute.js";
 import foodRoute from "./routes/foodRoute.js";
 import orderRoute from "./routes/orderRoute.js";
+import userRoute from './routes/userRoute.js';
 
 dotenv.config();
 
@@ -20,7 +21,7 @@ const app = express();
 //middleware
 app.use(express.json());
 app.use(cookieParser());
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({ origin: [process.env.CLIENT_URL_ADMIN, process.env.CLIENT_URL_CASHIER, process.env.CLIENT_URL_CUSTOMER ], credentials: true }));
 
 // Configuration Cloudinary
 cloudinary.config({
@@ -37,6 +38,7 @@ app.use(protectedRoute);
 app.use("/api/food-type", foodTypeRoute);
 app.use("/api/food", foodRoute);
 app.use("/api/order", orderRoute);
+app.use("/api/user", userRoute);
 
 connectDB().then(() => {
   app.listen(PORT, () => {

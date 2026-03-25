@@ -1,1 +1,2 @@
-export * from './lib/api-client.js';
+export { default } from './lib/axios.js';
+export * from './lib/axios.js';

@@ -6,6 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/apps/cashier',
+  resolve: {
+    conditions: ['@frontend/source'],
+  },
   server: {
     port: 4201,
     host: 'localhost',

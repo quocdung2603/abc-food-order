@@ -3,7 +3,7 @@ import {
   signIn,
   signUp,
   signOut,
-  refreshToken,
+  refreshToken
 } from "../controllers/authController.js";
 
 const router = express.Router();
