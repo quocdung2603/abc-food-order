@@ -212,7 +212,7 @@ Không cho phép nhảy cóc trạng thái nếu không đúng thứ tự trên.
 - Sử dụng 1 GitHub repository.
 - Tách 2 folder chính:
   - backend
-  - frontend (Nx monorepo)
+  - frontend (3 ứng dụng React đơn lẻ)
 
 ### 10.2 Cấu trúc thư mục mức cao
 
@@ -229,28 +229,26 @@ abc-food-order/
       common/
     package.json
   frontend/
-    apps/
-      customer/
-      cashier/
-      admin/
-    libs/
-      shared-types/
-      api-client/
-      shared-ui/
-      shared-utils/
-    nx.json
-    package.json
+    admin/
+      src/
+      public/
+      package.json
+    cashier/
+      src/
+      public/
+      package.json
+    customer/
+      src/
+      public/
+      package.json
 ```
 
 ### 10.3 Nguyên tắc phân chia
 
 - backend: quản lý API, nghiệp vụ đơn hàng, socket realtime, và tích hợp in bill.
-- frontend/apps/customer: giao diện khách quét QR và đặt món.
-- frontend/apps/cashier: giao diện thu ngân nhận đơn, confirm, thu tiền, in bill, cập nhật trạng thái.
-- frontend/apps/admin: giao diện quản trị menu và xem thống kê.
-- frontend/libs/shared-types: dùng chung kiểu dữ liệu, enum trạng thái đơn, contract request/response.
-- frontend/libs/api-client: đóng gói gọi API dùng chung cho các app frontend.
-- frontend/libs/shared-ui, frontend/libs/shared-utils: chia sẻ UI component và hàm tiện ích.
+- frontend/admin: giao diện quản trị menu và xem thống kê.
+- frontend/cashier: giao diện thu ngân nhận đơn, confirm, thu tiền, in bill, cập nhật trạng thái.
+- frontend/customer: giao diện khách quét QR và đặt món.
 
 ### 10.4 Quy ước đồng bộ contract Backend - Frontend
 
@@ -260,9 +258,9 @@ abc-food-order/
 
 ### 10.5 Mục tiêu của cấu trúc này
 
-- Dễ mở rộng thêm app frontend mà không phá vỡ app hiện tại.
-- Tối ưu tốc độ phát triển nhờ dùng lại code chung trong Nx.
+- Dễ quản lý và phát triển từng ứng dụng React độc lập.
 - Giữ backend độc lập để deploy và scale linh hoạt.
+- Đảm bảo tính module hóa giữa các ứng dụng frontend.
 
 ---
 
